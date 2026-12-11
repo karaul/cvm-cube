@@ -1,5 +1,7 @@
 # cvm-cube
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25098722.svg)](https://doi.org/10.5281/zenodo.25098722)
+
 Kikuchi's cluster variation method (CVM) for the Ising model in three
 dimensions with polyhedral basic clusters, solved through the factorization
 of the cluster probability over its subclusters. This is the 3D continuation
@@ -36,4 +38,7 @@ print(A.observables(lw, 0.25, 0.01)["m"])
 
 ## Citation
 
-See `CITATION.cff`. MIT licence.
+E. V. Votyakov, *cvm-cube: polyhedral cluster variation method in three
+dimensions*, Zenodo (2026), https://doi.org/10.5281/zenodo.25098722
+
+See also `CITATION.cff`. MIT licence.
