@@ -6,4 +6,4 @@ from .lattices import cube, tetrahedron, adamantane, square_plaquette, triangle,
 from .constrained import CageSolver
 from .critical import Kc_factor, Kc_cage
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

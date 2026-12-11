@@ -4,7 +4,7 @@ title: "cvm-cube: polyhedral cluster variation method in three dimensions"
 authors:
   - family-names: Votyakov
     given-names: Evgeny V.
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/karaul/cvm-cube"
