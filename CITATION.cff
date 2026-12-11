@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "cvm-cube: polyhedral cluster variation method in three dimensions"
+authors:
+  - family-names: Votyakov
+    given-names: Evgeny V.
+version: 0.1.0
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/karaul/cvm-cube"
+keywords:
+  - cluster variation method
+  - Ising model
+  - generalized belief propagation
+  - simple cubic lattice
+  - fcc lattice
+  - diamond lattice

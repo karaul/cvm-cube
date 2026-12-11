@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\title{Polyhedral cluster variation method in three dimensions:\\
+the cube, the tetrahedron and the adamantane cage}
+\author{E.~V.~Votyakov\thanks{E-mail: karaul@gmail.com}\\[2pt]
+\small Independent Researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The ring cluster variation method of the planar lattices, in which the
+probability of the basic cluster is a product of pair factors, is carried
+over to three dimensions with polyhedral basic clusters: the $2\times2\times2$
+cube on the simple cubic lattice, the tetrahedron on the fcc lattice and the
+adamantane cage on the diamond lattice. The probability of the basic cluster
+is a product of powers of the probabilities of its faces, bonds and sites,
+with exponents given by the M\"obius weights of the approximation. For the
+cube the whole problem reduces to six equations for the six symmetry classes
+of the face (four in zero field) instead of the $2^8=256$ cluster
+probabilities; for the tetrahedron, to two polynomial equations for two pair
+factors. The adamantane cage has two kinds of sites, and the product form
+must be completed by one Lagrange multiplier on its hexagons. The critical
+temperatures are within 1.1--2.3\% of the best estimates, against 6.7--12\%
+for the pair approximation, and the free energy of the cube approximation
+reproduces the exact low-temperature series of the simple cubic lattice
+through the order $e^{-56J/kT}$. A short open-source Python package
+reproduces all numbers in seconds.
+\end{abstract}
+
+\section{Introduction}
+
+In the cluster variation method (CVM) of Kikuchi~\cite{Kikuchi1951} the
+entropy is written through the probabilities of a basic cluster and of its
+subclusters, with coefficients given by the M\"obius inversion over the set
+of clusters~\cite{Pelizzola2005}. For the smallest closed clusters of the
+planar lattices---the hexagon, the $2\times2$ plaquette and the
+triangle---the stationarity conditions take a particularly simple form: the
+probability of the ring is a product of pair factors around it, and the
+problem reduces to one relation common to the three lattices plus one linear
+or quadratic equation~\cite{VT2023,ring}.
+
+This note shows that the same structure exists in three dimensions for the
+natural polyhedral clusters: the cube on the simple cubic (sc) lattice, the
+tetrahedron on the face-centred cubic (fcc) lattice, and the adamantane cage
+on the diamond lattice, which is the three-dimensional partner of the
+honeycomb lattice. The cube and the tetrahedron approximations are
+Kikuchi's own~\cite{Kikuchi1951}; what is new here is their reduction to a
+few explicit equations through the factorization, a check of this reduction
+against a direct minimization, the low-temperature series of the cube
+approximation, and the treatment of the adamantane cage, whose
+inequivalent sites require an extra multiplier.
+
+\section{Factorization of the basic cluster}
+
+Consider the Ising model $H=-J\sum_{\langle fg\rangle}\sigma_f\sigma_g-h\sum_f\sigma_f$,
+$K=\beta J$, $H_0=\beta h$. Let $C$ be the basic cluster, $N_C$ the number of
+basic clusters per site, and let the subclusters of type $t$ (faces, bonds,
+sites) enter the free energy per site with the M\"obius-weighted
+coefficient $c_t$:
+\begin{equation}
+\beta f = N_C\sum_\sigma P_C(\sigma)\bigl[\beta E_C(\sigma)+\ln P_C(\sigma)\bigr]
++\sum_t c_t\sum_\tau P_t(\tau)\ln P_t(\tau),
+\label{eq:F}
+\end{equation}
+where $E_C$ is the share of the energy carried by one cluster and $P_t$ is the
+marginal of $P_C$ on a copy of $t$, averaged over the $m_t$ copies of $t$
+inside $C$. If all copies of each type are equivalent under the symmetry of
+$C$, setting the variation of~\eqref{eq:F} to zero gives
+\begin{equation}
+P_C(\sigma)=\frac1Z\,e^{-\beta E_C(\sigma)}\prod_t\prod_{\text{copies}}
+P_t(\sigma_{\rm copy})^{e_t},\qquad e_t=-\frac{c_t}{N_C\,m_t}.
+\label{eq:fact}
+\end{equation}
+The smaller subclusters are marginals of the largest proper one, so the
+unknowns are the probabilities of the largest subcluster, reduced by its
+symmetry, and the equations state that the marginal of~\eqref{eq:fact} on
+that subcluster reproduces it. For the planar rings the largest subcluster is
+the bond and \eqref{eq:fact} is the product of pair factors of~\cite{ring}.
+
+\section{The cube on the simple cubic lattice}
+
+Per site there are one cube, three faces, three bonds and one site; their
+M\"obius weights are $+1,-1,+1,-1$, so that $c_{\rm face}=-3$,
+$c_{\rm bond}=3$, $c_{\rm site}=-1$, $N_C=1$. With $m=6,12,8$,
+\begin{equation}
+P_{\rm cube}(\sigma)=\frac1Z\exp\Bigl(\tfrac K4\!\sum_{12\ \rm bonds}\!\sigma\sigma'
++\tfrac{H_0}{8}\sum_{8\ \rm sites}\sigma\Bigr)
+\prod_{6\ \rm faces}f^{1/2}\prod_{12\ \rm bonds}y^{-1/4}\prod_{8\ \rm sites}x^{1/8}.
+\label{eq:cube}
+\end{equation}
+Each bond belongs to four cubes and each site to eight, hence the factors
+$K/4$ and $H_0/8$. Collecting the bond and site factors on the faces (each
+bond lies in two faces of the cube, each site in three) one may also write
+\eqref{eq:cube} as a product of six effective face factors
+$\phi=f^{1/2}\prod_{4}y^{-1/8}\prod_4x^{1/24}$ times the Boltzmann factor.
+
+\paragraph{Equations.} The face probability $f$ is invariant under the
+symmetry group $D_4$ of the square. Its $16$ configurations fall into six
+classes: no spin up, one up, two adjacent up, two diagonal up, three up,
+four up, with multiplicities $1,4,4,2,4,1$. The bond and site probabilities
+are linear in $f$; for instance
+$x_\uparrow=f_4+3f_3+2f_{2a}+f_{2d}+f_1$ in an obvious notation. The
+equations are
+\begin{equation}
+f(\tau)=\sum_{\sigma:\ \sigma_F=\tau}P_{\rm cube}(\sigma),\qquad
+\tau\in\{0,1,2a,2d,3,4\},
+\label{eq:cubeeq}
+\end{equation}
+for a fixed face $F$ of the cube: six equations, of which one is the
+normalization. In zero field the spin-flip symmetry leaves four classes;
+the four equations are solved numerically by Newton's method in a few
+tens of milliseconds. We did not look for a closed form: the face factors couple
+four spins, so the $2\times2$ transfer matrix of the ring~\cite{ring} has no
+direct analogue; the elimination of variables was not attempted.
+
+\paragraph{Completeness.} Once the six face values are known, all $256$
+cube probabilities follow from~\eqref{eq:cube}. As an independent check, the
+functional~\eqref{eq:F} was minimized directly over the $22$ classes of cube
+configurations under the full cubic group $O_h$, with no reference to the
+factorization; the minimum coincides with the factorized solution to
+$10^{-9}$, and the numerical gradient of~\eqref{eq:F} with respect to all
+$256$ probabilities is constant (Lagrange multiplier of the normalization)
+to $10^{-6}$.
+
+\paragraph{Critical point.} The susceptibility diverges at
+$K_c=0.218294$, i.e.\ $kT_c/J=4.5810$. The best Monte Carlo
+estimate is $K_c=0.221654626$~\cite{FXL2018}, $kT_c/J=4.5115$, and the pair
+(Bethe) approximation gives $4.9326$.
+
+\paragraph{Low-temperature series.} With $u=e^{-4K}$ and
+$\Lambda=e^{-\beta f-3K}$, the cube approximation evaluated in 300-digit
+arithmetic gives
+\begin{multline}
+\Lambda=1+u^3+3u^5-3u^6+15u^7-30u^8+101u^9-261u^{10}+807u^{11}\\
+-2308u^{12}+7065u^{13}-21171u^{14}+65334u^{15}-\dots
+\end{multline}
+which coincides with the exact series of the sc lattice~\cite{oeis}
+through $u^{14}$; the first discrepancy is at $u^{15}$ ($65334$ instead of
+$65337$). The spontaneous magnetization of the approximation is
+\begin{multline}
+m=1-2u^3-12u^5+14u^6-90u^7+192u^8-792u^9+2148u^{10}\\
+-7716u^{11}+23262u^{12}-79512u^{13}+252054u^{14}-\dots
+\end{multline}
+As on the square lattice~\cite{ring}, the smallest closed cluster already
+contains all low-lying excitations up to a high order.
+
+\section{The tetrahedron on the fcc lattice}
+
+The fcc lattice has two tetrahedra per site, six bonds per site and each bond
+in two tetrahedra; the M\"obius weights are $+1$ (tetrahedron), $-1$
+(bond), $+5$ (site), so $c_{\rm bond}=-6$, $c_{\rm site}=5$, $N_C=2$, and
+\begin{equation}
+P_{\rm tet}=\frac1Z\,e^{-\beta E}\prod_{6\ \rm bonds}y^{1/2}\prod_{4\ \rm sites}x^{-5/8}.
+\end{equation}
+As for the triangle in two dimensions only pair factors remain. Normalizing
+the AB pair factor to one, a configuration with $k$ spins up has the weight
+$W_k=t^k\,p^{\binom k2}q^{\binom{4-k}2}$, where $p,q$ are the AA and BB pair
+factors and $t$ absorbs the field and the site factors. With
+$Y_{AA}=\sum_j\binom2jW_{2+j}$, $Y_{AB}=\sum_j\binom2jW_{1+j}$,
+$Y_{BB}=\sum_j\binom2jW_j$ ($j=0,1,2$) the equations are
+\begin{equation}
+p^2=e^{2K}\,\frac{Y_{AA}}{Y_{AB}},\qquad q^2=e^{2K}\,\frac{Y_{BB}}{Y_{AB}},
+\end{equation}
+two polynomial equations for $p,q$ at given $K$ and $t$; the field follows
+as $H_0=4\ln t+\tfrac52\ln(x_A/x_B)$. The critical point is
+$kT_c/J=10.0254$, in agreement with the literature value $10.03$ of the
+tetrahedron approximation~\cite{Pelizzola1994}; the best estimate is
+$K_c=0.1020707$~\cite{Yu2015}, $kT_c/J=9.7971$, and the pair approximation
+gives $10.9696$.
+
+\section{The adamantane cage on the diamond lattice}
+
+The diamond lattice ($z=4$) is the three-dimensional partner of the
+honeycomb lattice. Its smallest rings are chair hexagons, and the lattice is
+tiled by adamantane cages: ten sites (four bridgeheads and six CH$_2$-like
+sites), twelve bonds and four hexagonal faces, one cage per site. A
+hexagon is shared by two cages, which are images of each other under
+inversion.
+
+\paragraph{M\"obius weights.} The set of clusters closed under
+intersection, computed on a periodic box, contains per site one cage, two
+hexagons, six three-site chains, two bonds and one site, with weights
+$+1,-1,0,+1,-1$. Hence $c_{\rm hex}=-2$, $c_{\rm bond}=2$, $c_{\rm site}=-1$,
+$N_C=1$, and the exponents are $1/2$, $-1/6$, $1/10$; the three-site chains do
+not enter.
+
+\paragraph{Multiplier.} Unlike the cube and the tetrahedron, the cage has two
+kinds of sites. Inside one cage a hexagon has only the symmetry $C_{3v}$,
+whereas on the lattice it has $D_{3d}$; the inversion that exchanges the two
+cages sharing a hexagon acts on its ring as $i\to i+3$ and exchanges
+bridgehead and CH$_2$ positions. The plain product~\eqref{eq:fact} then
+violates consistency (the marginal of a cage on a bridgehead differs from
+that on a CH$_2$ site). The stationary cluster probability has the form
+\begin{equation}
+P_{\rm cage}\propto e^{-\beta E}\prod_4 h^{1/2}\prod_{12}y^{-1/6}\prod_{10}x^{1/10}
+\;\exp\Bigl(\sum_{4\ \rm hexagons}\lambda(\sigma_{\rm hex})\Bigr),
+\end{equation}
+where $\lambda$ is $C_{3v}$-invariant and odd under $i\to i+3$, a
+seven-dimensional space. The unknowns are the $13$ $D_6$ classes of the
+hexagon probability $h$ and the $7$ components of $\lambda$; the equations
+state that the cage marginal on a hexagon equals $h$ on its $20$ $C_{3v}$
+classes. At the solution the gradient of~\eqref{eq:F}, projected on the
+consistent variations, vanishes. The critical point is $kT_c/J=2.7337$, to be
+compared with $2.7043$ ($K_c=0.36977$~\cite{LMR2009}) and with
+$2.8854$ in the pair approximation.
+
+For $z=3$ in three dimensions, the (10,3) nets, the smallest rings have ten
+sites and there is no cage; the natural basic cluster is the ten-site ring,
+which falls under the ring treatment of~\cite{ring}.
+
+\section{Summary}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrlrrrrr}
+\toprule
+lattice & $z$ & basic cluster & pair & CVM & best & err.\ CVM & err.\ pair\\
+\midrule
+honeycomb & 3 & hexagon & 1.8205 & 1.6092 & 1.5187 & 6.0\% & 19.9\%\\
+square & 4 & $2\times2$ & 2.8854 & 2.4257 & 2.2692 & 6.9\% & 27.2\%\\
+triangular & 6 & triangle & 4.9326 & 3.9152 & 3.6410 & 7.5\% & 35.5\%\\
+\midrule
+diamond & 4 & adamantane & 2.8854 & 2.7337 & 2.7043 & 1.1\% & 6.7\%\\
+simple cubic & 6 & $2\times2\times2$ cube & 4.9326 & 4.5810 & 4.5115 & 1.5\% & 9.3\%\\
+fcc & 12 & tetrahedron & 10.9696 & 10.0254 & 9.7971 & 2.3\% & 12.0\%\\
+\bottomrule
+\end{tabular}
+\caption{Critical temperatures $kT_c/J$. Planar lattices: ring CVM of~\cite{ring}
+(reproduced by the present code) and exact values. Three-dimensional lattices:
+this work and the best estimates~\cite{FXL2018,Yu2015,LMR2009}.}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig_magnetization.pdf}
+\caption{Spontaneous magnetization in the three polyhedral approximations
+(solid) and in the pair approximation (dashed); temperature in units of the
+best estimate of $T_c$ for each lattice.}
+\end{figure}
+
+The factorization of the basic-cluster probability, which makes the planar
+ring CVM explicit, carries over to three dimensions. The cube and the
+tetrahedron need only the classes of their largest subcluster: six (four in
+zero field) and three, respectively. The adamantane cage shows the one
+complication that appears when the sites of the basic cluster are not
+equivalent: a multiplier on the shared faces. In all three cases the error of
+$T_c$ is reduced by a factor of five to six with respect to the pair
+approximation. The same construction applies to models with inhomogeneous
+couplings, with one set of face variables per cluster.
+
+\section*{Code}
+
+The Python package \texttt{cvm\_cube} (MIT licence; dependencies numpy, scipy,
+mpmath; matplotlib for the figure) implements the general
+factorization~\eqref{eq:fact}, the cube, tetrahedron and adamantane cage, and
+the planar rings for comparison. Its tests check the planar critical values
+of~\cite{ring}, the stationarity of the factorized solutions, the agreement
+with a direct minimization over the $O_h$ classes of the cube, and the
+adamantane multiplier; the scripts regenerate the table, the figure, the
+low-temperature series and the M\"obius weights of the diamond lattice.
+
+\begin{thebibliography}{99}
+\bibitem{Kikuchi1951} R.~Kikuchi, A theory of cooperative phenomena,
+Phys.\ Rev.\ \textbf{81}, 988 (1951).
+\bibitem{Pelizzola2005} A.~Pelizzola, Cluster variation method in statistical
+physics and probabilistic graphical models, J.\ Phys.\ A \textbf{38}, R309 (2005).
+\bibitem{VT2023} E.~V.~Votyakov and Yu.~K.~Tovbin, A simple highly accurate
+algebraic model of phase transitions on square, hexagonal, and triangular flat
+faces, Russ.\ J.\ Phys.\ Chem.\ A \textbf{97}, 1089 (2023).
+\bibitem{ring} E.~V.~Votyakov, Closed-form ring cluster variation method on
+planar lattices: explicit solution, the region without solutions, and open
+code, arXiv:2612.06364.
+\bibitem{FXL2018} A.~M.~Ferrenberg, J.~Xu, and D.~P.~Landau, Pushing the limits
+of Monte Carlo simulations for the three-dimensional Ising model,
+Phys.\ Rev.\ E \textbf{97}, 043301 (2018).
+\bibitem{oeis} OEIS A002891, Low temperature series for spin-1/2 Ising
+partition function on the simple cubic lattice.
+\bibitem{Pelizzola1994} A.~Pelizzola, Cluster variation method, Pad\'e
+approximants and critical behaviour, Phys.\ Rev.\ E \textbf{49}, R2503 (1994).
+\bibitem{Yu2015} U.~Yu, Critical temperature of the Ising ferromagnet on the
+fcc, hcp, and dhcp lattices, Physica A \textbf{419}, 75 (2015).
+\bibitem{LMR2009} P.~H.~Lundow, K.~Markstr\"om, and A.~Rosengren, The Ising
+model for the bcc, fcc and diamond lattices: a comparison,
+Phil.\ Mag.\ \textbf{89}, 2009 (2009).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvm-cube"
+version = "0.1.0"
+description = "Polyhedral cluster variation method in 3D: cube (sc), tetrahedron (fcc), adamantane cage (diamond)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "E. V. Votyakov"}]
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "mpmath"]
+
+[project.optional-dependencies]
+figures = ["matplotlib"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/karaul/cvm-cube"
+
+[tool.setuptools]
+packages = ["cvm_cube"]

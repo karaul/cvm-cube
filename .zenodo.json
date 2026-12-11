@@ -1,0 +1,13 @@
+{
+  "title": "Polyhedral cluster variation method in three dimensions: the cube, the tetrahedron and the adamantane cage (note and code, v0.1.0)",
+  "upload_type": "software",
+  "description": "<p>The ring cluster variation method of the planar lattices (arXiv:2612.06364), in which the basic-cluster probability is a product of pair factors, is carried over to three dimensions: the 2x2x2 cube on the simple cubic lattice, the tetrahedron on the fcc lattice and the adamantane cage on the diamond lattice. For the cube the problem reduces to six equations for the symmetry classes of the face (four in zero field) instead of 256 cluster probabilities; the free energy reproduces the exact low-temperature series of the simple cubic lattice through e^{-56J/kT}. Critical temperatures are within 1.1-2.3% of the best estimates. The release contains the Python package, tests, scripts and the note (PDF and LaTeX source).</p>",
+  "creators": [{"name": "Votyakov, Evgeny V.", "affiliation": "Independent Researcher"}],
+  "license": "MIT",
+  "keywords": ["cluster variation method", "Ising model", "generalized belief propagation", "simple cubic lattice", "fcc lattice", "diamond lattice"],
+  "related_identifiers": [
+    {"identifier": "arXiv:2612.06364", "relation": "isContinuationOf", "scheme": "arxiv"},
+    {"identifier": "https://github.com/karaul/cvm-plaquette", "relation": "isSupplementTo", "scheme": "url"}
+  ],
+  "language": "eng"
+}
