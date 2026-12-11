@@ -4,6 +4,7 @@ title: "cvm-cube: polyhedral cluster variation method in three dimensions"
 authors:
   - family-names: Votyakov
     given-names: Evgeny V.
+    orcid: "https://orcid.org/0000-0002-6345-4726"
 version: 0.1.1
 doi: 10.5281/zenodo.25098722
 date-released: 2026-12-11
